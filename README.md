@@ -54,7 +54,7 @@ Every user preference—including theme, hand motion style, 12/24-hour format, a
 >
 > ```markdown
 > ### Home Page
-> ![Home Page](screenshots/home.png)
+> ![Home Page](screenshot/home.png)
 > ```
 
 ---
