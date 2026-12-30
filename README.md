@@ -51,7 +51,7 @@ Every user preference—including theme, hand motion style, 12/24-hour format, a
 ## 📸 Screenshots
 
 ### Home Page
-![Home Page](screenshot/home.png)
+screenshot/home.png
 
 ---
 
