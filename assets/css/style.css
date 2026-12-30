@@ -374,7 +374,7 @@ html[data-theme="light"] .tunnel-star {
   position: relative;
   z-index: 1;
   height: 100dvh;
-  max-width: 960px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: clamp(0.65rem, 2dvh, 1.15rem) 1.25rem;
   display: flex;
