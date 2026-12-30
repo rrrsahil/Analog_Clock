@@ -50,12 +50,8 @@ Every user preference—including theme, hand motion style, 12/24-hour format, a
 
 ## 📸 Screenshots
 
-> Add your desktop and mobile screenshots to a `screenshots/` folder and link them here:
->
-> ```markdown
-> ### Home Page
-> [Home Page](screenshot/home.png)
-> ```
+### Home Page
+![Home Page](screenshot/home.png)
 
 ---
 
@@ -79,6 +75,9 @@ Analog_Clock/
 ├── index.html                  # Main semantic HTML5 entry point
 ├── LICENSE                     # MIT License (Copyright 2026 Alok Pandit)
 ├── README.md                   # Project documentation
+│
+├── screenshot/
+│   └── home.png                # Application UI screenshot
 │
 └── assets/
     ├── favicon.svg             # Custom SVG analog clock favicon
