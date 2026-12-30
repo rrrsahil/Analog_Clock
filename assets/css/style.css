@@ -24,7 +24,7 @@
   --accent-soft: rgba(56, 189, 248, 0.15);
 
   /* Clock Dial & Hands */
-  --clock-size: clamp(236px, 68vw, 320px);
+  --clock-size: clamp(180px, min(58vw, 34dvh), 270px);
   --dial-bg: radial-gradient(circle at 30% 30%, #1e293b 0%, #0f172a 70%, #090e1a 100%);
   --dial-ring: rgba(56, 189, 248, 0.28);
   --dial-shadow:
@@ -87,7 +87,8 @@ html[data-theme="light"] {
 
 html,
 body {
-  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
@@ -246,14 +247,15 @@ html[data-theme="light"] .tunnel-vortex {
 .app-shell {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
+  height: 100dvh;
   max-width: 960px;
   margin: 0 auto;
-  padding: 1.25rem 1.25rem 1.5rem;
+  padding: clamp(0.65rem, 2dvh, 1.15rem) 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: clamp(0.5rem, 1.5dvh, 1rem);
+  overflow: hidden;
 }
 
 /* Header */
@@ -377,12 +379,13 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   flex: 1;
+  min-height: 0;
 }
 
 .clock-card {
   width: 100%;
-  max-width: 440px;
-  padding: 2rem 1.5rem 1.75rem;
+  max-width: 420px;
+  padding: clamp(1rem, 2.5dvh, 1.5rem) clamp(1rem, 3vw, 1.4rem);
   border-radius: var(--radius-card);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -391,7 +394,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 2dvh, 1.15rem);
 }
 
 /* Analog Clock Dial */
@@ -667,14 +670,14 @@ a:focus-visible {
 /* Responsive Adjustments */
 @media (max-width: 600px) {
   .app-shell {
-    padding: 0.9rem 1rem 1.25rem;
-    gap: 1rem;
+    padding: 0.65rem 0.9rem 0.75rem;
+    gap: 0.55rem;
   }
 
   .app-header {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   .brand {
@@ -685,23 +688,33 @@ a:focus-visible {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr auto;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .icon-btn {
     width: 100%;
-    height: 40px;
+    height: 36px;
     justify-content: center;
   }
 
   .icon-btn.icon-only {
-    width: 44px;
+    width: 40px;
   }
 
   .clock-card {
-    padding: 1.4rem 1.1rem 1.25rem;
-    gap: 1.15rem;
+    padding: 0.9rem 1rem;
+    gap: 0.7rem;
     border-radius: 20px;
+  }
+
+  .timezone-bar {
+    padding-top: 0.55rem;
+    gap: 0.35rem;
+  }
+
+  .select-wrapper select {
+    height: 38px;
+    font-size: 0.85rem;
   }
 
   .app-footer {
@@ -715,13 +728,17 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-height: 680px) {
   :root {
-    --clock-size: clamp(205px, 64vw, 240px);
+    --clock-size: clamp(160px, 28dvh, 220px);
   }
 
-  .brand-subtitle {
-    max-width: 200px;
+  .digital-time {
+    font-size: 1.35rem;
+  }
+
+  .date-row {
+    font-size: 0.8rem;
   }
 }
 
