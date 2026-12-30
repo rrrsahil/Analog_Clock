@@ -20,6 +20,8 @@
   const secHand = document.getElementById("sec");
   const clockTicksContainer = document.getElementById("clockTicks");
   const timeTunnelContainer = document.getElementById("timeTunnel");
+  const tunnelStreaksContainer = document.getElementById("tunnelStreaks");
+  const analogClockEl = document.getElementById("analogClock");
   const digitalTimeEl = document.getElementById("digitalTime");
   const dateDisplayEl = document.getElementById("dateDisplay");
   const timezoneSelect = document.getElementById("timezoneSelect");
@@ -136,6 +138,29 @@
     });
 
     timeTunnelContainer.appendChild(fragment);
+
+    // Add radial hyperspace time-warp streaks
+    if (tunnelStreaksContainer) {
+      const streakColors = [
+        "rgba(56, 189, 248, 0.75)",
+        "rgba(192, 132, 252, 0.75)",
+        "rgba(244, 114, 182, 0.7)",
+        "rgba(74, 222, 128, 0.7)",
+        "rgba(250, 204, 21, 0.65)",
+      ];
+      const streakFrag = document.createDocumentFragment();
+      for (let k = 0; k < 18; k += 1) {
+        const streak = document.createElement("span");
+        streak.className = "tunnel-streak";
+        streak.style.setProperty("--srot", `${k * 20}deg`);
+        streak.style.setProperty("--slen", `${55 + (k % 4) * 22}px`);
+        streak.style.setProperty("--scolor", streakColors[k % streakColors.length]);
+        streak.style.setProperty("--sdur", `${3.4 + (k % 5) * 0.65}s`);
+        streak.style.setProperty("--sdel", `${-(k * 0.42)}s`);
+        streakFrag.appendChild(streak);
+      }
+      tunnelStreaksContainer.appendChild(streakFrag);
+    }
   }
 
   /**
@@ -373,6 +398,26 @@
       rafId = window.requestAnimationFrame(renderClock);
     }
   });
+
+  // Interactive 3D Parallax on Pointer Move
+  if (timeTunnelContainer && !prefersReducedMotion) {
+    document.addEventListener("pointermove", (event) => {
+      const nx = (event.clientX / window.innerWidth - 0.5) * 22;
+      const ny = (event.clientY / window.innerHeight - 0.5) * 22;
+      timeTunnelContainer.style.setProperty("--px", `${nx.toFixed(1)}px`);
+      timeTunnelContainer.style.setProperty("--py", `${ny.toFixed(1)}px`);
+    });
+  }
+
+  // Interactive Pulse Ripple on Clock Click
+  if (analogClockEl) {
+    analogClockEl.addEventListener("click", () => {
+      const ripple = document.createElement("span");
+      ripple.className = "clock-ripple";
+      analogClockEl.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    });
+  }
 
   // Initialize
   buildTimeTunnelClocks();

@@ -155,6 +155,52 @@ body::before {
   pointer-events: none;
   z-index: 0;
   perspective: 900px;
+  --px: 0px;
+  --py: 0px;
+}
+
+/* Hyperspace Time-Warp Light Streaks */
+.tunnel-streaks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(var(--px), var(--py), 0);
+  transition: transform 240ms ease-out;
+}
+
+.tunnel-streak {
+  position: absolute;
+  width: 2px;
+  height: var(--slen, 90px);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, transparent, var(--scolor, rgba(56, 189, 248, 0.7)), transparent);
+  transform-origin: center center;
+  opacity: 0;
+  animation: streakZoom var(--sdur, 4.5s) linear infinite;
+  animation-delay: var(--sdel, 0s);
+}
+
+html[data-theme="light"] .tunnel-streak {
+  opacity: 0.45;
+}
+
+@keyframes streakZoom {
+  0% {
+    transform: rotate(var(--srot, 0deg)) translateY(6vmax) scaleY(0.35);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: rotate(var(--srot, 0deg)) translateY(62vmax) scaleY(1.45);
+    opacity: 0;
+  }
 }
 
 .tunnel-vortex {
@@ -490,6 +536,32 @@ a:focus-visible {
   justify-content: center;
   align-items: center;
   user-select: none;
+  cursor: pointer;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.clock:hover {
+  transform: scale(1.015);
+}
+
+.clock-ripple {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  animation: dialPulseRipple 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dialPulseRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
 }
 
 /* 60 Minute/Hour Tick Marks */
