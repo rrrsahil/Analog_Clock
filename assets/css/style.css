@@ -161,25 +161,100 @@ body::before {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 150vmax;
-  height: 150vmax;
+  width: 160vmax;
+  height: 160vmax;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    rgba(56, 189, 248, 0.12),
-    rgba(168, 85, 247, 0.14),
-    rgba(244, 63, 94, 0.1),
-    rgba(16, 185, 129, 0.12),
-    rgba(56, 189, 248, 0.12)
+    rgba(56, 189, 248, 0.2),
+    rgba(168, 85, 247, 0.22),
+    rgba(244, 63, 94, 0.18),
+    rgba(250, 204, 21, 0.14),
+    rgba(16, 185, 129, 0.18),
+    rgba(56, 189, 248, 0.2)
   );
-  mask-image: radial-gradient(circle, transparent 12%, rgba(0, 0, 0, 0.75) 50%, transparent 74%);
-  -webkit-mask-image: radial-gradient(circle, transparent 12%, rgba(0, 0, 0, 0.75) 50%, transparent 74%);
-  animation: tunnelSpin 32s linear infinite;
+  mask-image: radial-gradient(circle, transparent 10%, rgba(0, 0, 0, 0.85) 48%, transparent 76%);
+  -webkit-mask-image: radial-gradient(circle, transparent 10%, rgba(0, 0, 0, 0.85) 48%, transparent 76%);
+  animation: tunnelSpin 26s linear infinite;
 }
 
 html[data-theme="light"] .tunnel-vortex {
-  opacity: 0.65;
+  opacity: 0.55;
+}
+
+/* Expanding Time-Vortex Rings */
+.tunnel-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tunnel-rings span {
+  position: absolute;
+  width: 28vmax;
+  height: 28vmax;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 0 24px rgba(56, 189, 248, 0.16),
+    inset 0 0 24px rgba(168, 85, 247, 0.12);
+  opacity: 0;
+  animation: ringExpand 12s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  animation-delay: calc(var(--r) * -3s);
+}
+
+html[data-theme="light"] .tunnel-rings span {
+  border-color: rgba(2, 132, 199, 0.22);
+}
+
+@keyframes ringExpand {
+  0% {
+    transform: scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(3.6) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+/* Twinkling Time Particles */
+.tunnel-star {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--ss, 3px);
+  height: var(--ss, 3px);
+  border-radius: 50%;
+  background: rgba(248, 250, 252, 0.75);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+  animation: starTwinkle var(--sd, 4s) ease-in-out infinite alternate;
+  animation-delay: var(--sdelay, 0s);
+}
+
+html[data-theme="light"] .tunnel-star {
+  background: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.35);
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1.35);
+  }
 }
 
 .floating-clock {
@@ -188,8 +263,8 @@ html[data-theme="light"] .tunnel-vortex {
   top: var(--y, 50%);
   width: var(--size, 72px);
   height: var(--size, 72px);
-  opacity: var(--alpha, 0.28);
-  filter: drop-shadow(0 8px 18px rgba(2, 6, 23, 0.35));
+  opacity: var(--alpha, 0.35);
+  filter: drop-shadow(0 0 14px var(--glow, rgba(56, 189, 248, 0.35)));
   animation: floatWarp var(--dur, 18s) ease-in-out infinite alternate;
   animation-delay: var(--delay, 0s);
   will-change: transform, opacity;
@@ -209,6 +284,11 @@ html[data-theme="light"] .tunnel-vortex {
 .floating-clock .fc-min {
   transform-origin: 32px 32px;
   animation: handSpin 12s linear infinite;
+}
+
+.floating-clock .fc-sec {
+  transform-origin: 32px 32px;
+  animation: handSpin 4s linear infinite;
 }
 
 @keyframes tunnelSpin {

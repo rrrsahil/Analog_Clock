@@ -78,23 +78,37 @@
     if (!timeTunnelContainer) return;
 
     const specs = [
-      { x: "8%", y: "14%", size: 84, rim: "#f472b6", alpha: 0.28, dur: "16s", delay: "-2s", dx: "28px", dy: "22px", skew: "6deg" },
-      { x: "82%", y: "12%", size: 96, rim: "#4ade80", alpha: 0.26, dur: "19s", delay: "-5s", dx: "-30px", dy: "26px", skew: "-5deg" },
-      { x: "14%", y: "74%", size: 74, rim: "#facc15", alpha: 0.25, dur: "15s", delay: "-7s", dx: "22px", dy: "-30px", skew: "5deg" },
-      { x: "84%", y: "72%", size: 88, rim: "#38bdf8", alpha: 0.28, dur: "21s", delay: "-3s", dx: "-26px", dy: "-24px", skew: "-6deg" },
-      { x: "48%", y: "8%", size: 56, rim: "#c084fc", alpha: 0.22, dur: "17s", delay: "-9s", dx: "18px", dy: "20px", skew: "4deg" },
-      { x: "6%", y: "44%", size: 62, rim: "#fb7185", alpha: 0.22, dur: "20s", delay: "-11s", dx: "24px", dy: "-18px", skew: "-4deg" },
-      { x: "88%", y: "42%", size: 66, rim: "#a78bfa", alpha: 0.23, dur: "18s", delay: "-6s", dx: "-22px", dy: "22px", skew: "5deg" },
-      { x: "46%", y: "86%", size: 60, rim: "#2dd4bf", alpha: 0.2, dur: "22s", delay: "-4s", dx: "-16px", dy: "-20px", skew: "-5deg" },
+      { x: "7%", y: "14%", size: 88, rim: "#f472b6", glow: "rgba(244, 114, 182, 0.4)", alpha: 0.34, dur: "16s", delay: "-2s", dx: "28px", dy: "22px", skew: "6deg" },
+      { x: "82%", y: "11%", size: 98, rim: "#4ade80", glow: "rgba(74, 222, 128, 0.38)", alpha: 0.32, dur: "19s", delay: "-5s", dx: "-30px", dy: "26px", skew: "-5deg" },
+      { x: "12%", y: "74%", size: 78, rim: "#facc15", glow: "rgba(250, 204, 21, 0.36)", alpha: 0.3, dur: "15s", delay: "-7s", dx: "22px", dy: "-30px", skew: "5deg" },
+      { x: "84%", y: "72%", size: 90, rim: "#38bdf8", glow: "rgba(56, 189, 248, 0.42)", alpha: 0.34, dur: "21s", delay: "-3s", dx: "-26px", dy: "-24px", skew: "-6deg" },
+      { x: "48%", y: "6%", size: 58, rim: "#c084fc", glow: "rgba(192, 132, 252, 0.38)", alpha: 0.28, dur: "17s", delay: "-9s", dx: "18px", dy: "20px", skew: "4deg" },
+      { x: "5%", y: "44%", size: 64, rim: "#fb7185", glow: "rgba(251, 113, 133, 0.35)", alpha: 0.28, dur: "20s", delay: "-11s", dx: "24px", dy: "-18px", skew: "-4deg" },
+      { x: "89%", y: "42%", size: 68, rim: "#a78bfa", glow: "rgba(167, 139, 250, 0.36)", alpha: 0.28, dur: "18s", delay: "-6s", dx: "-22px", dy: "22px", skew: "5deg" },
+      { x: "46%", y: "86%", size: 62, rim: "#2dd4bf", glow: "rgba(45, 212, 191, 0.35)", alpha: 0.26, dur: "22s", delay: "-4s", dx: "-16px", dy: "-20px", skew: "-5deg" },
     ];
 
     const fragment = document.createDocumentFragment();
+
+    // Add twinkling cosmic particles
+    for (let s = 0; s < 22; s += 1) {
+      const star = document.createElement("span");
+      star.className = "tunnel-star";
+      star.style.setProperty("--sx", `${(s * 37 + 11) % 96}%`);
+      star.style.setProperty("--sy", `${(s * 53 + 7) % 94}%`);
+      star.style.setProperty("--ss", `${2 + (s % 3)}px`);
+      star.style.setProperty("--sd", `${3 + (s % 4)}s`);
+      star.style.setProperty("--sdelay", `${-(s * 0.6)}s`);
+      fragment.appendChild(star);
+    }
+
     specs.forEach((item, idx) => {
       const wrapper = document.createElement("div");
       wrapper.className = "floating-clock";
       wrapper.style.setProperty("--x", item.x);
       wrapper.style.setProperty("--y", item.y);
       wrapper.style.setProperty("--size", `${item.size}px`);
+      wrapper.style.setProperty("--glow", item.glow);
       wrapper.style.setProperty("--alpha", String(item.alpha));
       wrapper.style.setProperty("--dur", item.dur);
       wrapper.style.setProperty("--delay", item.delay);
@@ -107,13 +121,14 @@
 
       wrapper.innerHTML = `
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="27" fill="rgba(248,250,252,0.88)" stroke="${item.rim}" stroke-width="5" />
-          <circle cx="32" cy="11" r="1.6" fill="#334155" />
-          <circle cx="53" cy="32" r="1.6" fill="#334155" />
-          <circle cx="32" cy="53" r="1.6" fill="#334155" />
-          <circle cx="11" cy="32" r="1.6" fill="#334155" />
+          <circle cx="32" cy="32" r="27" fill="rgba(248,250,252,0.9)" stroke="${item.rim}" stroke-width="5" />
+          <circle cx="32" cy="11" r="1.8" fill="#334155" />
+          <circle cx="53" cy="32" r="1.8" fill="#334155" />
+          <circle cx="32" cy="53" r="1.8" fill="#334155" />
+          <circle cx="11" cy="32" r="1.8" fill="#334155" />
           <line class="fc-hour" x1="32" y1="32" x2="32" y2="19" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
           <line class="fc-min" x1="32" y1="32" x2="43" y2="32" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+          <line class="fc-sec" x1="32" y1="32" x2="32" y2="14" stroke="${item.rim}" stroke-width="1.3" stroke-linecap="round" />
           <circle cx="32" cy="32" r="2.8" fill="${item.rim}" />
         </svg>
       `;
