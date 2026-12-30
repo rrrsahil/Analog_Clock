@@ -1,35 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Clock</title>
+    <meta
+      name="description"
+      content="A modern, responsive analog and digital clock web application with smooth sweep or quartz tick motion, world timezones, and dark/light themes."
+    />
+    <title>Analog Clock — Precision Timepiece</title>
+
+    <!-- Custom SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
-    <div class="container">
-      <div class="clock">
-        <div style="--clr: rgb(255, 7, 40); --h: 74px" id="hour" class="hand"> <i></i>
-        </div>
-        <div style="--clr: #15ff00; --h: 84px" id="min" class="hand"> <i></i>
-        </div>
-        <div style="--clr: #ffffff; --h: 94px" id="sec" class="hand">  <i></i>
-        </div>
-        <span style="--i: 1"><b>1</b></span>
-        <span style="--i: 2"><b>2</b></span>
-        <span style="--i: 3"><b>3</b></span>
-        <span style="--i: 4"><b>4</b></span>
-        <span style="--i: 5"><b>5</b></span>
-        <span style="--i: 6"><b>6</b></span>
-        <span style="--i: 7"><b>7</b></span>
-        <span style="--i: 8"><b>8</b></span>
-        <span style="--i: 9"><b>9</b></span>
-        <span style="--i: 10"><b>10</b></span>
-        <span style="--i: 11"><b>11</b></span>
-        <span style="--i: 12"><b>12</b></span>
-      </div>
+    <!-- Ambient Time-Tunnel Background Animation -->
+    <div class="time-tunnel" id="timeTunnel" aria-hidden="true">
+      <div class="tunnel-vortex"></div>
     </div>
-    <script src="script.js"></script>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <i class="fa-regular fa-clock"></i>
+          </span>
+          <div>
+            <h1 class="brand-title">Analog Clock</h1>
+            <p class="brand-subtitle" id="navTimezoneBadge">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span id="navTzLabel">Local System Time</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="motionToggle"
+            class="icon-btn"
+            aria-label="Toggle smooth sweep or quartz tick motion"
+            title="Toggle Sweep / Tick (M)"
+          >
+            <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+            <span id="motionLabel">Smooth</span>
+          </button>
+
+          <button
+            type="button"
+            id="formatToggle"
+            class="icon-btn"
+            aria-label="Toggle 12-hour or 24-hour digital format"
+            title="Toggle 12h / 24h Format (F)"
+          >
+            <i class="fa-solid fa-hashtag" aria-hidden="true"></i>
+            <span id="formatLabel">12H</span>
+          </button>
+
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn icon-only"
+            aria-label="Switch color theme"
+            title="Toggle Dark / Light Theme (T)"
+          >
+            <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="clock-stage">
+        <section class="clock-card" aria-label="Analog and digital clock display">
+          <!-- Analog Clock Dial -->
+          <div
+            class="clock"
+            id="analogClock"
+            role="img"
+            aria-label="Analog clock showing current time"
+          >
+            <div class="clock-ticks" id="clockTicks" aria-hidden="true"></div>
+
+            <!-- Hour Markers 1 - 12 -->
+            <span class="numeral" style="--i: 1"><b>1</b></span>
+            <span class="numeral" style="--i: 2"><b>2</b></span>
+            <span class="numeral" style="--i: 3"><b>3</b></span>
+            <span class="numeral" style="--i: 4"><b>4</b></span>
+            <span class="numeral" style="--i: 5"><b>5</b></span>
+            <span class="numeral" style="--i: 6"><b>6</b></span>
+            <span class="numeral" style="--i: 7"><b>7</b></span>
+            <span class="numeral" style="--i: 8"><b>8</b></span>
+            <span class="numeral" style="--i: 9"><b>9</b></span>
+            <span class="numeral" style="--i: 10"><b>10</b></span>
+            <span class="numeral" style="--i: 11"><b>11</b></span>
+            <span class="numeral" style="--i: 12"><b>12</b></span>
+
+            <!-- Clock Hands -->
+            <div id="hour" class="hand hand-hour" aria-hidden="true">
+              <i></i>
+            </div>
+            <div id="min" class="hand hand-min" aria-hidden="true">
+              <i></i>
+            </div>
+            <div id="sec" class="hand hand-sec" aria-hidden="true">
+              <i></i>
+            </div>
+
+            <div class="center-pivot" aria-hidden="true"></div>
+          </div>
+
+          <!-- Digital Readout & Date -->
+          <div class="readout-panel">
+            <div class="digital-time" id="digitalTime" aria-live="off">
+              00:00:00
+            </div>
+            <div class="date-row">
+              <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+              <span id="dateDisplay">Loading date...</span>
+            </div>
+          </div>
+
+          <!-- Timezone Selector -->
+          <div class="timezone-bar">
+            <label for="timezoneSelect" class="timezone-label">
+              <i class="fa-solid fa-globe" aria-hidden="true"></i>
+              <span>Timezone</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="timezoneSelect" aria-label="Select timezone">
+                <option value="local">Local System Time</option>
+                <option value="UTC">UTC (Coordinated Universal Time)</option>
+                <optgroup label="Americas">
+                  <option value="America/New_York">New York (EST/EDT)</option>
+                  <option value="America/Chicago">Chicago (CST/CDT)</option>
+                  <option value="America/Denver">Denver (MST/MDT)</option>
+                  <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+                  <option value="America/Toronto">Toronto (EST/EDT)</option>
+                  <option value="America/Mexico_City">Mexico City (CST)</option>
+                  <option value="America/Sao_Paulo">São Paulo (BRT)</option>
+                </optgroup>
+                <optgroup label="Europe &amp; Africa">
+                  <option value="Europe/London">London (GMT/BST)</option>
+                  <option value="Europe/Paris">Paris (CET/CEST)</option>
+                  <option value="Europe/Berlin">Berlin (CET/CEST)</option>
+                  <option value="Europe/Zurich">Zurich (CET/CEST)</option>
+                  <option value="Africa/Cairo">Cairo (EET)</option>
+                  <option value="Africa/Johannesburg">Johannesburg (SAST)</option>
+                </optgroup>
+                <optgroup label="Middle East &amp; Asia">
+                  <option value="Asia/Dubai">Dubai (GST)</option>
+                  <option value="Asia/Riyadh">Riyadh (AST)</option>
+                  <option value="Asia/Kolkata">New Delhi / Kolkata (IST)</option>
+                  <option value="Asia/Dhaka">Dhaka (BST)</option>
+                  <option value="Asia/Bangkok">Bangkok (ICT)</option>
+                  <option value="Asia/Singapore">Singapore (SGT)</option>
+                  <option value="Asia/Hong_Kong">Hong Kong (HKT)</option>
+                  <option value="Asia/Shanghai">Shanghai / Beijing (CST)</option>
+                  <option value="Asia/Seoul">Seoul (KST)</option>
+                  <option value="Asia/Tokyo">Tokyo (JST)</option>
+                </optgroup>
+                <optgroup label="Oceania">
+                  <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
+                  <option value="Australia/Melbourne">Melbourne (AEST/AEDT)</option>
+                  <option value="Pacific/Auckland">Auckland (NZST/NZDT)</option>
+                </optgroup>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p class="shortcuts-hint">
+          <span><kbd>M</kbd> Motion</span>
+          <span><kbd>F</kbd> 12h/24h</span>
+          <span><kbd>T</kbd> Theme</span>
+        </p>
+        <p class="copyright">
+          Built by
+          <a
+            href="https://github.com/rrrsahil"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            Alok Pandit
+          </a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="assets/js/script.js"></script>
   </body>
 </html>
